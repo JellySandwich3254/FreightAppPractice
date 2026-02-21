@@ -9,7 +9,6 @@ from rest_framework.response import Response
 class DriverViewSet(viewsets.ModelViewSet):
     queryset=Driver.objects.all()
     serializer_class= DriverSerializer
-    permission_classes=[IsAuthenticated]
     filter_backends=[DjangoFilterBackend]
     filterset_fields=['status']
 
@@ -25,7 +24,6 @@ class DriverViewSet(viewsets.ModelViewSet):
 class ShipmentViewSet(viewsets.ModelViewSet):
     queryset=Shipment.objects.all()
     serializer_class= ShipmentSerializer
-    permission_classes=[IsAuthenticated]
     filter_backends = [DjangoFilterBackend]
     filterset_fields = ['status', 'driver']
 
